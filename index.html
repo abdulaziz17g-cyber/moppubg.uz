@@ -1,1 +1,160 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>moppubg.uz - Rasmiy Sayt</title>
+    <meta name="google-site-verification" content="SUTUR_SARTLARI" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300 font-sans">
+
+    <header class="fixed top-0 left-0 w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 text-xl font-bold text-primary-600 dark:text-primary-500">
+                <i data-lucide="gamepad-2" class="w-8 h-8"></i>
+                <span>moppubg.uz</span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 font-medium">
+                <a href="#bosh-sahifa" class="hover:text-primary-600 transition-colors">Bosh sahifa</a>
+                <a href="#xizmatlar" class="hover:text-primary-600 transition-colors">Xizmatlar</a>
+                <a href="#loyihalar" class="hover:text-primary-600 transition-colors">Loyihalar</a>
+                <a href="#aloqa" class="hover:text-primary-600 transition-colors">Aloqa</a>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button id="themeToggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <i data-lucide="moon" id="moonIcon" class="w-5 h-5 hidden"></i>
+                    <i data-lucide="sun" id="sunIcon" class="w-5 h-5"></i>
+                </button>
+
+                <a href="#aloqa" class="hidden sm:inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-4 py-2 rounded-lg font-medium transition">
+                    <span>Bog'lanish</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+
+                <button id="menuBtn" class="md:hidden p-2 text-slate-600 dark:text-slate-300">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-4 space-y-3">
+            <a href="#bosh-sahifa" class="block py-2 hover:text-primary-600">Bosh sahifa</a>
+            <a href="#xizmatlar" class="block py-2 hover:text-primary-600">Xizmatlar</a>
+            <a href="#loyihalar" class="block py-2 hover:text-primary-600">Loyihalar</a>
+            <a href="#aloqa" class="block py-2 hover:text-primary-600">Aloqa</a>
+        </div>
+    </header>
+
+    <section id="bosh-sahifa" class="pt-32 pb-20 md:pt-40 md:pb-32 px-4 max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
+        <div class="flex-1 text-center md:text-left space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-slate-800 text-primary-600 dark:text-primary-400 text-sm font-semibold border border-primary-200 dark:border-slate-700">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>moppubg.uz Portaliga Xush Kelibsiz</span>
+            </div>
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Eng Zamonaviy <span class="text-primary-600 dark:text-primary-500">O'yin va Veb Loyihalar</span>
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400">
+                Ushbu sayt test va o'rganish rejimida ishlamoqda. Tez orada yangi funksiyalar qo'shiladi!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <a href="#aloqa" class="inline-flex items-center justify-center gap-2 bg-primary-600 hover:bg-primary-700 text-white px-6 py-3 rounded-xl font-semibold transition">
+                    Biz bilan bog'lanish
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="aloqa" class="py-20 bg-slate-100/50 dark:bg-slate-800/50">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12 space-y-4">
+                <h2 class="text-3xl font-bold">Biz bilan bog'laning</h2>
+                <p class="text-slate-600 dark:text-slate-400">Savollaringiz bo'lsa xabar qoldiring</p>
+            </div>
+
+            <form id="contactForm" class="bg-white dark:bg-slate-800 p-8 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-6">
+                <div id="formStatus" class="hidden p-4 rounded-xl text-center font-medium"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Ismingiz</label>
+                        <input type="text" id="nameInput" required placeholder="Ismingizni yozing" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Telefon / Telegram</label>
+                        <input type="text" id="contactInput" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2">Xabar</label>
+                    <textarea id="messageInput" rows="4" required placeholder="Xabaringizni yozing..." class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-primary-500"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-primary-600 hover:bg-primary-700 text-white font-semibold py-3.5 rounded-xl transition">
+                    Xabarni yuborish
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 border-t border-slate-800 text-center">
+        <p>© 2026 moppubg.uz. Barcha huquqlar himoyalangan.</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        const themeToggle = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark');
+            sunIcon.classList.toggle('hidden');
+            moonIcon.classList.toggle('hidden');
+        });
+
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value;
+            formStatus.className = "p-4 rounded-xl text-center font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300";
+            formStatus.textContent = `Rahmat, ${name}! Xabaringiz yuborildi.`;
+            formStatus.classList.remove('hidden');
+            contactForm.reset();
+            setTimeout(() => formStatus.classList.add('hidden'), 4000);
+        });
+    </script>
+</body>
+</html>
 
